@@ -19,34 +19,21 @@ class Router
     ];
   }
 
-  public static function dispatch(): void
+  public static function dispatch(): ResponseInterface
   {
     $request = ServerRequestFactory::createFromGlobals();
 
     $method = $request->getMethod();
-    $uri = $request->getUri()->getPath();
+    $uri = $request->getRequestTarget();
 
     foreach (self::$routes as $route) {
-      if (
-        $route['method'] !== $method ||
-        $route['uri'] !== $uri
-      ) {
-        Response::json(
-          404,
-          [
-            'success' => false,
-            'message' => 'Rota não encontrada',
-            'data' => null
-          ]
-        );
+      if ($route['method'] === $method && $route['uri'] === $uri) {
+        [$controllerClass, $action] = $route['action'];
+        $controller = new $controllerClass();
+        return $controller->$action($request);
       }
-
-      [$controller, $action] = $route['action'];
-      $controller = new $controller();
-      $response = $controller->$action($request);
-      print_r($response); die;
-
-      return;
     }
+
+    return Response::json('No matching routes', 404);
   }
 }
