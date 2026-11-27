@@ -1,10 +1,16 @@
 <?php
 
+use PDV\Api\Infrastructure\Database\ConnectionCreator;
 use PDV\Api\Presentation\Products\ProductsController;
 use PDV\Api\Presentation\Routing\Route;
 use PDV\Api\Presentation\Routing\Router;
 
 require_once __DIR__ . '/../vendor/autoload.php';
+
+$dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
+$dotenv->load();
+
+$pdo = ConnectionCreator::createConnection();
 
 Route::get('/products', ProductsController::class);
 
