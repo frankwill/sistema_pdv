@@ -6,9 +6,16 @@ use PDV\Api\Presentation\Routing\Router;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-header('Content-Type: application/json; charset=utf-8');
-
-Route::get('/products', [ProductsController::class, 'handle']);
+Route::get('/products', ProductsController::class);
 
 $response = Router::dispatch();
+
+http_response_code($response->getStatusCode());
+
+foreach ($response->getHeaders() as $name => $values) {
+  foreach ($values as $value) {
+    header(sprintf('%s: %s', $name, $value), false);
+  }
+}
+
 echo $response->getBody();
