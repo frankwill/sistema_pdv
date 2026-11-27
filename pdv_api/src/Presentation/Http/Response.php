@@ -14,6 +14,10 @@ class Response
   ): ResponseInterface {
 
     $response = new Psr7Response($statusCode);
+    $response = $response->withHeader(
+      'Content-Type',
+      'application/json; charset=utf-8'
+    );
 
     $responseData = [
       'success' => $statusCode >= 200 && $statusCode < 300,
@@ -24,7 +28,7 @@ class Response
     $response->getBody()->write(
       json_encode(
         $responseData,
-        JSON_UNESCAPED_UNICODE
+        JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
       )
     );
 
