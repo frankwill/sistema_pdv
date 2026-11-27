@@ -4,18 +4,20 @@ namespace PDV\Api\Presentation\Routing;
 
 use PDV\Api\Presentation\Http\Response;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Server\RequestHandlerInterface;
 use Slim\Psr7\Factory\ServerRequestFactory;
 
 class Router
 {
   private static array $routes = [];
 
-  public static function add(string $method, string $uri, array $action): void
+  /** @param class-string<RequestHandlerInterface> $handlerClass */
+  public static function add(string $method, string $uri, string $handlerClass): void
   {
     self::$routes[] = [
       'method' => $method,
       'uri' => $uri,
-      'action' => $action
+      'handler' => $handlerClass
     ];
   }
 
@@ -24,13 +26,22 @@ class Router
     $request = ServerRequestFactory::createFromGlobals();
 
     $method = $request->getMethod();
-    $uri = $request->getRequestTarget();
+    $uri = $request->getUri()->getPath();
 
     foreach (self::$routes as $route) {
       if ($route['method'] === $method && $route['uri'] === $uri) {
-        [$controllerClass, $action] = $route['action'];
-        $controller = new $controllerClass();
-        return $controller->$action($request);
+        $handlerClass = $route['handler'];
+        $handler = new $handlerClass();
+
+        if (!$handler instanceof RequestHandlerInterface) {
+          throw new \LogicException(sprintf(
+            'Route handler %s must implement %s.',
+            $handlerClass,
+            RequestHandlerInterface::class
+          ));
+        }
+
+        return $handler->handle($request);
       }
     }
 
