@@ -11,13 +11,12 @@ class Router
 {
   private static array $routes = [];
 
-  /** @param class-string<RequestHandlerInterface> $handlerClass */
-  public static function add(string $method, string $uri, string $handlerClass): void
+  public static function add(string $method, string $uri, callable $handlerFactory): void
   {
     self::$routes[] = [
       'method' => $method,
       'uri' => $uri,
-      'handler' => $handlerClass
+      'handler' => $handlerFactory
     ];
   }
 
@@ -30,13 +29,11 @@ class Router
 
     foreach (self::$routes as $route) {
       if ($route['method'] === $method && $route['uri'] === $uri) {
-        $handlerClass = $route['handler'];
-        $handler = new $handlerClass();
+        $handler = ($route['handler'])();
 
         if (!$handler instanceof RequestHandlerInterface) {
           throw new \LogicException(sprintf(
             'Route handler %s must implement %s.',
-            $handlerClass,
             RequestHandlerInterface::class
           ));
         }
