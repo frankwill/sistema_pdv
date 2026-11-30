@@ -1,6 +1,7 @@
 <?php
 
 use PDV\Api\Infrastructure\Database\ConnectionCreator;
+use PDV\Api\Infrastructure\Products\PdoProductsRepository;
 use PDV\Api\Presentation\Products\ProductsController;
 use PDV\Api\Presentation\Routing\Route;
 use PDV\Api\Presentation\Routing\Router;
@@ -12,7 +13,12 @@ $dotenv->load();
 
 $pdo = ConnectionCreator::createConnection();
 
-Route::get('/products', ProductsController::class);
+Route::get(
+  '/products',
+  fn() => new ProductsController(
+    new PdoProductsRepository($pdo)
+  )
+);
 
 $response = Router::dispatch();
 
