@@ -4,27 +4,23 @@ namespace PDV\Api\Presentation\Routing;
 
 class Route
 {
-  /** @param class-string<\Psr\Http\Server\RequestHandlerInterface> $handlerClass */
-  public static function get(string $uri, string $handlerClass): void
+  public static function get(string $uri, callable $handlerFactory): void
   {
-    Router::add('GET', $uri, $handlerClass);
+    Router::add('GET', $uri, $handlerFactory);
   }
 
-  /** @param class-string<\Psr\Http\Server\RequestHandlerInterface> $handlerClass */
-  public static function post(string $uri, string $handlerClass): void
+  public static function post(string $uri, callable $handlerFactory): void
   {
-    Router::add('POST', $uri, $handlerClass);
+    Router::add('POST', $uri, $handlerFactory);
   }
 
-  /** @param class-string<\Psr\Http\Server\RequestHandlerInterface> $handlerClass */
-  public static function put(string $uri, string $handlerClass): void
+  public static function put(string $uri, callable $handlerFactory): void
   {
-    Router::add('PUT', $uri, $handlerClass);
+    Router::add('PUT', $uri, $handlerFactory);
   }
 
-  /** @param class-string<\Psr\Http\Server\RequestHandlerInterface> $handlerClass */
-  public static function delete(string $uri, string $handlerClass): void
+  public static function delete(string $uri, callable $handlerFactory): void
   {
-    Router::add('DELETE', $uri, $handlerClass);
+    Router::add('DELETE', $uri, $handlerFactory);
   }
 }
