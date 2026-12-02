@@ -3,7 +3,7 @@
 namespace PDV\Api\Presentation\Products;
 
 use PDV\Api\Domain\Products\ProductsRepository;
-use PDV\Api\Presentation\Http\Response;
+use PDV\Api\Presentation\Http\Response\Response;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;

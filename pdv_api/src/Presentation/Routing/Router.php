@@ -2,7 +2,7 @@
 
 namespace PDV\Api\Presentation\Routing;
 
-use PDV\Api\Presentation\Http\Response;
+use PDV\Api\Presentation\Http\Response\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Slim\Psr7\Factory\ServerRequestFactory;

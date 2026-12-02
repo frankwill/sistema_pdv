@@ -1,6 +1,6 @@
 <?php
 
-namespace PDV\Api\Presentation\Http;
+namespace PDV\Api\Presentation\Http\Response;
 
 use Psr\Http\Message\ResponseInterface;
 use Slim\Psr7\Response as Psr7Response;
