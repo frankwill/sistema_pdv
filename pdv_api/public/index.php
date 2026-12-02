@@ -1,7 +1,9 @@
 <?php
 
+use PDV\Api\Infrastructure\Dashboard\PdoDashboardRepository;
 use PDV\Api\Infrastructure\Database\ConnectionCreator;
 use PDV\Api\Infrastructure\Products\PdoProductsRepository;
+use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\Products\ProductsController;
 use PDV\Api\Presentation\Routing\Route;
 use PDV\Api\Presentation\Routing\Router;
@@ -12,6 +14,13 @@ $dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
 $dotenv->load();
 
 $pdo = ConnectionCreator::createConnection();
+
+Route::get(
+  '/dashboard',
+  fn() => new DashboardController(
+    new PdoDashboardRepository($pdo)
+  )
+);
 
 Route::get(
   '/products',
