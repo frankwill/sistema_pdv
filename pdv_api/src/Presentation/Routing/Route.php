@@ -2,25 +2,31 @@
 
 namespace PDV\Api\Presentation\Routing;
 
+use Psr\Http\Server\MiddlewareInterface;
+
 class Route
 {
-  public static function get(string $uri, callable $handlerFactory): void
+  /** @param MiddlewareInterface[] $middlewares */
+  public static function get(string $uri, callable $handlerFactory, array $middlewares = []): void
   {
-    Router::add('GET', $uri, $handlerFactory);
+    Router::add('GET', $uri, $handlerFactory, $middlewares);
   }
 
-  public static function post(string $uri, callable $handlerFactory): void
+  /** @param MiddlewareInterface[] $middlewares */
+  public static function post(string $uri, callable $handlerFactory, array $middlewares = []): void
   {
-    Router::add('POST', $uri, $handlerFactory);
+    Router::add('POST', $uri, $handlerFactory, $middlewares);
   }
 
-  public static function put(string $uri, callable $handlerFactory): void
+  /** @param MiddlewareInterface[] $middlewares */
+  public static function put(string $uri, callable $handlerFactory, array $middlewares = []): void
   {
-    Router::add('PUT', $uri, $handlerFactory);
+    Router::add('PUT', $uri, $handlerFactory, $middlewares);
   }
 
-  public static function delete(string $uri, callable $handlerFactory): void
+  /** @param MiddlewareInterface[] $middlewares */
+  public static function delete(string $uri, callable $handlerFactory, array $middlewares = []): void
   {
-    Router::add('DELETE', $uri, $handlerFactory);
+    Router::add('DELETE', $uri, $handlerFactory, $middlewares);
   }
 }
