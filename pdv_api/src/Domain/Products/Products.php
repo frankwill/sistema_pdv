@@ -20,7 +20,8 @@ class Products implements JsonSerializable
     private ?string $description = null,
     private ?DateTimeInterface $validate = null,
     private ?DateTimeInterface $createdAt = null,
-    private ?DateTimeInterface $modifiedAt = null
+    private ?DateTimeInterface $modifiedAt = null,
+    private ?string $image = null
   ) {}
 
   public function jsonSerialize(): array
@@ -38,7 +39,8 @@ class Products implements JsonSerializable
       'description' => $this->description,
       'validate' => $this->validate?->format('d/m/Y'),
       'created_at' => $this->createdAt?->format('d/m/Y H:i:s'),
-      'modified_at' => $this->modifiedAt?->format('d/m/Y H:i:s')
+      'modified_at' => $this->modifiedAt?->format('d/m/Y H:i:s'),
+      'image' => $this->image
     ];
   }
 }
