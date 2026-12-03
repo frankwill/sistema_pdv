@@ -39,7 +39,8 @@ class PdoProductsRepository implements ProductsRepository
         $productData['description'],
         new DateTimeImmutable($productData['validate']),
         new DateTimeImmutable($productData['created_at']),
-        new DateTimeImmutable($productData['modified_at'])
+        new DateTimeImmutable($productData['modified_at']),
+        $productData['image']
       );
     }
 
