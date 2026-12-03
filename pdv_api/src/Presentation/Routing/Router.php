@@ -3,6 +3,7 @@
 namespace PDV\Api\Presentation\Routing;
 
 use PDV\Api\Presentation\Http\Response\Response;
+use PDV\Api\Presentation\Http\Middleware\JsonBodyMiddleware;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Slim\Psr7\Factory\ServerRequestFactory;
@@ -38,7 +39,7 @@ class Router
           ));
         }
 
-        return $handler->handle($request);
+        return (new JsonBodyMiddleware())->process($request, $handler);
       }
     }
 
