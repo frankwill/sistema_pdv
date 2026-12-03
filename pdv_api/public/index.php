@@ -5,6 +5,7 @@ use PDV\Api\Infrastructure\Database\ConnectionCreator;
 use PDV\Api\Infrastructure\Products\PdoProductsRepository;
 use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\Products\ProductsController;
+use PDV\Api\Presentation\Shoppings\ShoppingsController;
 use PDV\Api\Presentation\Routing\Route;
 use PDV\Api\Presentation\Routing\Router;
 
@@ -27,6 +28,11 @@ Route::get(
   fn() => new ProductsController(
     new PdoProductsRepository($pdo)
   )
+);
+
+Route::post(
+  '/sell',
+  fn() => new ShoppingsController()
 );
 
 $response = Router::dispatch();
