@@ -43,4 +43,14 @@ class Products implements JsonSerializable
       'image' => $this->image
     ];
   }
+
+  public function getImagePath(): string
+  {
+    return $this->image;
+  }
+
+  public function setImagePath(string $imagePath): void
+  {
+    $this->image = $imagePath;
+  }
 }
