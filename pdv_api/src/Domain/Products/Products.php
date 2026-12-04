@@ -8,20 +8,20 @@ use JsonSerializable;
 class Products implements JsonSerializable
 {
   public function __construct(
-    private int $id,
-    private string $name,
-    private string $barCode,
-    private string $category,
-    private string $measurementUnit,
-    private int $inventory,
-    private int $minInventory,
-    private int $sellingPrice,
-    private int $costPrice,
-    private ?string $description = null,
-    private ?DateTimeInterface $validate = null,
-    private ?DateTimeInterface $createdAt = null,
-    private ?DateTimeInterface $modifiedAt = null,
-    private ?string $image = null
+    public int $id,
+    public string $name,
+    public string $barCode,
+    public string $category,
+    public string $measurementUnit,
+    public int $inventory,
+    public int $minInventory,
+    public int $sellingPrice,
+    public int $costPrice,
+    public ?string $description = null,
+    public ?DateTimeInterface $validate = null,
+    public ?DateTimeInterface $createdAt = null,
+    public ?DateTimeInterface $modifiedAt = null,
+    public ?string $image = null
   ) {}
 
   public function jsonSerialize(): array
