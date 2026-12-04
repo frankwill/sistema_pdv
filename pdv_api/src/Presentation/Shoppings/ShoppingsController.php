@@ -17,30 +17,38 @@ class ShoppingsController implements RequestHandlerInterface
   public function handle(ServerRequestInterface $request): ResponseInterface
   {
     $parameters = $request->getAttribute('parsedBody', []);
-    $userId = filter_var($parameters['userId'], FILTER_VALIDATE_INT);
-    $total = filter_var($parameters['total'], FILTER_VALIDATE_INT);
-    $paymentMethodId = filter_var($parameters['paymentMethodId'], FILTER_VALIDATE_INT);
-    $productId = filter_var($parameters['productId'], FILTER_VALIDATE_INT);
-    $quantity = filter_var($parameters['quantity'], FILTER_VALIDATE_INT);
-    $unitPrice = filter_var($parameters['unitPrice'], FILTER_VALIDATE_INT);
-
-    $shoppingProducts = ['products' => new ShoppingProducts($productId, $quantity, $unitPrice)];
-
-    if(
-      !$userId ||
-      !$total ||
-      !$paymentMethodId ||
-      !$productId ||
-      !$quantity ||
-      !$unitPrice
-    ) {
-      Response::json("Invalid parameters", 400);
+    if (!is_array($parameters)) {
+      return Response::json('Invalid request body', 400);
     }
 
+    $requiredFields = [
+      'userId',
+      'total',
+      'paymentMethodId',
+      'productId',
+      'quantity',
+      'unitPrice',
+    ];
+    $values = [];
+
+    foreach ($requiredFields as $field) {
+      $value = filter_var($parameters[$field] ?? null, FILTER_VALIDATE_INT);
+      if ($value === false || $value === null || $value <= 0) {
+        return Response::json(sprintf('Invalid or missing parameter: %s', $field), 400);
+      }
+      $values[$field] = $value;
+    }
+
+    $shoppingProducts = ['products' => new ShoppingProducts(
+      $values['productId'],
+      $values['quantity'],
+      $values['unitPrice']
+    )];
+
     $shoppings = new Shoppings(
-      $userId,
-      $total,
-      $paymentMethodId,
+      $values['userId'],
+      $values['total'],
+      $values['paymentMethodId'],
       $shoppingProducts
     );
 
