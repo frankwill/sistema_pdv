@@ -67,7 +67,7 @@ class PdoShoppingsRepository implements ShoppingsRepository
         $this->connection->rollBack();
       }
 
-      throw $th;
+      return false;
     }
   }
 }
