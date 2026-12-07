@@ -7,7 +7,7 @@ use PDV\Api\Infrastructure\Shoppings\PdoShoppingsRepository;
 use PDV\Api\Application\Shoppings\CreateShopping;
 use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\Products\ProductsController;
-use PDV\Api\Presentation\Products\SearchProductController;
+use PDV\Api\Presentation\Products\SearchProductsController;
 use PDV\Api\Presentation\Shoppings\ShoppingsController;
 use PDV\Api\Presentation\Routing\Route;
 use PDV\Api\Presentation\Routing\Router;
@@ -35,7 +35,7 @@ Route::get(
 
 Route::get(
   '/search',
-  fn() => new SearchProductController(
+  fn() => new SearchProductsController(
     new PdoProductsRepository($pdo)
   )
 );
