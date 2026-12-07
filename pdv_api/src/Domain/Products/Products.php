@@ -8,7 +8,6 @@ use JsonSerializable;
 class Products implements JsonSerializable
 {
   public function __construct(
-    public int $id,
     public string $name,
     public string $barCode,
     public string $category,
@@ -17,6 +16,7 @@ class Products implements JsonSerializable
     public int $minInventory,
     public int $sellingPrice,
     public int $costPrice,
+    public ?int $id = null,
     public ?string $description = null,
     public ?DateTimeInterface $validate = null,
     public ?DateTimeInterface $createdAt = null,
