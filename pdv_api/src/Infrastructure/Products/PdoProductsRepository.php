@@ -20,13 +20,34 @@ class PdoProductsRepository implements ProductsRepository
     return $this->hydrateProductsList($statement);
   }
 
+  public function findById(int $productId): ?Products
+  {
+    $statement = $this->connection->prepare('SELECT * FROM pdv.products WHERE id = :id');
+    $statement->execute([':id' => $productId]);
+    $productData = $statement->fetch();
+
+    if ($productData === false) {
+      return null;
+    }
+
+    return $this->hydrateProduct($productData);
+  }
+
   public function hydrateProductsList(PDOStatement $statement): array
   {
     $productsDataList = $statement->fetchAll();
     $productsList = [];
 
     foreach ($productsDataList as $productData) {
-      $productsList[] = new Products(
+      $productsList[] = $this->hydrateProduct($productData);
+    }
+
+    return $productsList;
+  }
+
+  private function hydrateProduct(array $productData): Products
+  {
+    return new Products(
         $productData['id'],
         $productData['name'],
         $productData['barcode'],
@@ -41,9 +62,6 @@ class PdoProductsRepository implements ProductsRepository
         new DateTimeImmutable($productData['created_at']),
         new DateTimeImmutable($productData['modified_at']),
         $productData['image']
-      );
-    }
-
-    return $productsList;
+    );
   }
 }
