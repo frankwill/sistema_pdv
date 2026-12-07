@@ -14,9 +14,25 @@ class PdoProductsRepository implements ProductsRepository
     private PDO $connection
   ) {}
 
-  public function allProducts(): array
+  public function allProducts(?string $param): array
   {
-    $statement = $this->connection->query('SELECT * FROM pdv.products ORDER BY name ASC');
+    if ($param === null || trim($param) === '') {
+      $statement = $this->connection->query(
+        'SELECT * FROM pdv.products ORDER BY name ASC'
+      );
+
+      return $this->hydrateProductsList($statement);
+    }
+
+    $query = "  SELECT  *
+                FROM    pdv.products p
+                WHERE   p.name      LIKE UPPER(:q)
+                OR      p.barcode   LIKE :q
+                OR      p.category  LIKE UPPER(:q)
+                ORDER BY p.name ASC
+    ";
+    $statement = $this->connection->prepare($query);
+    $statement->execute([':q' => "%{$param}%"]);
     return $this->hydrateProductsList($statement);
   }
 
@@ -31,19 +47,6 @@ class PdoProductsRepository implements ProductsRepository
     }
 
     return $this->hydrateProduct($productData);
-  }
-
-  public function search(string $param): array
-  {
-    $query = "  SELECT  *
-                FROM    pdv.products p
-                WHERE   p.name      LIKE UPPER(:q)
-                OR      p.barcode   LIKE :q
-                OR      p.category  LIKE UPPER(:q)
-    ";
-    $statement = $this->connection->prepare($query);
-    $statement->execute([':q' => "%{$param}%"]);
-    return $this->hydrateProductsList($statement);
   }
 
   public function hydrateProductsList(PDOStatement $statement): array
