@@ -109,20 +109,27 @@ class PdoProductsRepository implements ProductsRepository
   private function hydrateProduct(array $productData): Products
   {
     return new Products(
-      $productData['id'],
       $productData['name'],
       $productData['barcode'],
       $productData['category'],
       $productData['measurement_unit'],
-      $productData['inventory'],
-      $productData['min_inventory'],
-      $productData['selling_price'],
-      $productData['cost_price'],
+      (int) $productData['inventory'],
+      (int) $productData['min_inventory'],
+      (int) $productData['selling_price'],
+      (int) $productData['cost_price'],
+      (int) $productData['id'],
       $productData['description'],
-      new DateTimeImmutable($productData['validate']),
-      new DateTimeImmutable($productData['created_at']),
-      new DateTimeImmutable($productData['modified_at']),
+      $this->dateFromNullable($productData['validate'] ?? null),
+      $this->dateFromNullable($productData['created_at'] ?? null),
+      $this->dateFromNullable($productData['modified_at'] ?? null),
       $productData['image']
     );
+  }
+
+  private function dateFromNullable(?string $date): ?DateTimeImmutable
+  {
+    return $date === null || trim($date) === ''
+      ? null
+      : new DateTimeImmutable($date);
   }
 }
