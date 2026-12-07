@@ -14,7 +14,18 @@ class ProductsController implements RequestHandlerInterface
 
   public function handle(ServerRequestInterface $request): ResponseInterface
   {
-    $products = $this->repository->allProducts();
+    $parameters = $request->getQueryParams();
+    if (!is_array($parameters)) {
+      return Response::json('Invalid query params', 400);
+    }
+
+    $productParam = filter_var($parameters['q'] ?? null);
+
+    $products = $this->repository->allProducts($productParam);
+
+    if (empty($products)) {
+      return Response::json('Nenhum produto encontrado', 404);
+    }
 
     return Response::json('Produtos encontrados', 200, $products);
   }
