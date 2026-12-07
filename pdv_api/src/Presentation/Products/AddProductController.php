@@ -12,7 +12,7 @@ use Psr\Http\Message\ServerRequestInterface;
 
 class AddProductController implements RequestHandlerInterface
 {
-  public function __construct(private ProductsRepository $repository) {}
+  public function __construct(private ProductsRepository $productsRepository) {}
 
   public function handle(ServerRequestInterface $request): ResponseInterface
   {
@@ -63,7 +63,7 @@ class AddProductController implements RequestHandlerInterface
       null
     );
 
-    $result = $this->repository->addProduct($product);
+    $result = $this->productsRepository->add($product);
     if(!$result) {
       return Response::json('Ocorreu um erro ao tentar adicionar um produto', 400);
     }

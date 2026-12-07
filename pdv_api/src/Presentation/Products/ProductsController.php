@@ -10,7 +10,7 @@ use Psr\Http\Message\ServerRequestInterface;
 
 class ProductsController implements RequestHandlerInterface
 {
-  public function __construct(private ProductsRepository $repository) {}
+  public function __construct(private ProductsRepository $productsRepository) {}
 
   public function handle(ServerRequestInterface $request): ResponseInterface
   {
@@ -21,7 +21,7 @@ class ProductsController implements RequestHandlerInterface
 
     $productParam = filter_var($parameters['q'] ?? null);
 
-    $products = $this->repository->allProducts($productParam);
+    $products = $this->productsRepository->all($productParam);
 
     if (empty($products)) {
       return Response::json('Nenhum produto encontrado', 404);

@@ -14,7 +14,7 @@ class PdoProductsRepository implements ProductsRepository
     private PDO $connection
   ) {}
 
-  public function allProducts(?string $param): array
+  public function all(?string $param): array
   {
     if ($param === null || trim($param) === '') {
       $statement = $this->connection->query(
@@ -61,7 +61,7 @@ class PdoProductsRepository implements ProductsRepository
     return $productsList;
   }
 
-  public function addProduct(Products $product): bool
+  public function add(Products $product): bool
   {
     $query = "  INSERT INTO pdv.products (
                     name
