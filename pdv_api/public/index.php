@@ -4,6 +4,7 @@ use PDV\Api\Infrastructure\Dashboard\PdoDashboardRepository;
 use PDV\Api\Infrastructure\Database\ConnectionCreator;
 use PDV\Api\Infrastructure\Products\PdoProductsRepository;
 use PDV\Api\Infrastructure\Shoppings\PdoShoppingsRepository;
+use PDV\Api\Application\Shoppings\CreateShopping;
 use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\Products\ProductsController;
 use PDV\Api\Presentation\Shoppings\ShoppingsController;
@@ -34,7 +35,10 @@ Route::get(
 Route::post(
   '/sell',
   fn() => new ShoppingsController(
-    new PdoShoppingsRepository($pdo)
+    new CreateShopping(
+      new PdoProductsRepository($pdo),
+      new PdoShoppingsRepository($pdo)
+    )
   )
 );
 
