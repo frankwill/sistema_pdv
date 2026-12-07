@@ -61,6 +61,51 @@ class PdoProductsRepository implements ProductsRepository
     return $productsList;
   }
 
+  public function addProduct(Products $product): bool
+  {
+    $query = "  INSERT INTO pdv.products (
+                    name
+                ,	  barcode
+                ,	  category
+                ,	  measurement_unit
+                ,	  description
+                ,	  inventory
+                ,	  min_inventory
+                ,	  validate
+                ,	  selling_price
+                ,	  cost_price
+                ,   image
+                ) 	VALUES (
+                    UPPER(:name)
+                ,	  :barcode
+                ,   UPPER(:category)
+                ,	  UPPER(:measurementUnit)
+                ,	  :description
+                ,	  :inventory
+                ,	  :minInventory
+                ,	  :validate
+                ,	  :sellingPrice
+                ,	  :costPrice
+                ,	  :image
+                )
+    ";
+
+    $statement = $this->connection->prepare($query);
+    return $statement->execute([
+      ':name' => $product->name,
+      ':barcode' => $product->barCode,
+      ':category' => $product->category,
+      ':measurementUnit' => $product->measurementUnit,
+      ':description' => $product->description,
+      ':inventory' => $product->inventory,
+      ':minInventory' => $product->minInventory,
+      ':validate' => $product->validate->format('Y-m-d'),
+      ':sellingPrice' => $product->sellingPrice,
+      ':costPrice' => $product->costPrice,
+      ':image' => $product->image,
+    ]);
+  }
+
   private function hydrateProduct(array $productData): Products
   {
     return new Products(
