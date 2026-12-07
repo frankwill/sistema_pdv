@@ -7,6 +7,7 @@ use PDO;
 use PDOStatement;
 use PDV\Api\Domain\Products\Products;
 use PDV\Api\Domain\Products\ProductsRepository;
+use PDV\Api\Presentation\Http\Response\Response;
 
 class PdoProductsRepository implements ProductsRepository
 {
@@ -33,6 +34,19 @@ class PdoProductsRepository implements ProductsRepository
     return $this->hydrateProduct($productData);
   }
 
+  public function search(string $param): array
+  {
+    $query = "  SELECT  *
+                FROM    pdv.products p
+                WHERE   p.name      LIKE UPPER(:q)
+                OR      p.barcode   LIKE :q
+                OR      p.category  LIKE UPPER(:q)
+    ";
+    $statement = $this->connection->prepare($query);
+    $statement->execute([':q' => "%{$param}%"]);
+    return $this->hydrateProductsList($statement);
+  }
+
   public function hydrateProductsList(PDOStatement $statement): array
   {
     $productsDataList = $statement->fetchAll();
@@ -48,20 +62,20 @@ class PdoProductsRepository implements ProductsRepository
   private function hydrateProduct(array $productData): Products
   {
     return new Products(
-        $productData['id'],
-        $productData['name'],
-        $productData['barcode'],
-        $productData['category'],
-        $productData['measurement_unit'],
-        $productData['inventory'],
-        $productData['min_inventory'],
-        $productData['selling_price'],
-        $productData['cost_price'],
-        $productData['description'],
-        new DateTimeImmutable($productData['validate']),
-        new DateTimeImmutable($productData['created_at']),
-        new DateTimeImmutable($productData['modified_at']),
-        $productData['image']
+      $productData['id'],
+      $productData['name'],
+      $productData['barcode'],
+      $productData['category'],
+      $productData['measurement_unit'],
+      $productData['inventory'],
+      $productData['min_inventory'],
+      $productData['selling_price'],
+      $productData['cost_price'],
+      $productData['description'],
+      new DateTimeImmutable($productData['validate']),
+      new DateTimeImmutable($productData['created_at']),
+      new DateTimeImmutable($productData['modified_at']),
+      $productData['image']
     );
   }
 }
