@@ -7,7 +7,6 @@ use PDO;
 use PDOStatement;
 use PDV\Api\Domain\Products\Products;
 use PDV\Api\Domain\Products\ProductsRepository;
-use PDV\Api\Presentation\Http\Response\Response;
 
 class PdoProductsRepository implements ProductsRepository
 {
