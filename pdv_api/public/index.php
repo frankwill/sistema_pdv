@@ -34,7 +34,7 @@ Route::get(
 );
 
 Route::post(
-  '/add',
+  '/products',
   fn() => new AddProductController(
     new PdoProductsRepository($pdo)
   )
