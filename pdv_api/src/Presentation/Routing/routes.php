@@ -1,0 +1,52 @@
+<?php
+
+use PDV\Api\Application\Shoppings\CreateShopping;
+use PDV\Api\Infrastructure\Dashboard\PdoDashboardRepository;
+use PDV\Api\Infrastructure\Products\PdoProductsRepository;
+use PDV\Api\Infrastructure\Shoppings\PdoShoppingsRepository;
+use PDV\Api\Presentation\Dashboard\DashboardController;
+use PDV\Api\Presentation\Products\AddProductController;
+use PDV\Api\Presentation\Products\EditProductController;
+use PDV\Api\Presentation\Products\ProductsController;
+use PDV\Api\Presentation\Routing\Route;
+use PDV\Api\Presentation\Shoppings\ShoppingsController;
+
+return function (PDO $pdo) {
+  Route::get(
+    '/dashboard',
+    fn() => new DashboardController(
+      new PdoDashboardRepository($pdo)
+    )
+  );
+
+  Route::get(
+    '/products',
+    fn() => new ProductsController(
+      new PdoProductsRepository($pdo)
+    )
+  );
+
+  Route::post(
+    '/products',
+    fn() => new AddProductController(
+      new PdoProductsRepository($pdo)
+    )
+  );
+
+  Route::put(
+    '/products',
+    fn() => new EditProductController(
+      new PdoProductsRepository($pdo)
+    )
+  );
+
+  Route::post(
+    '/sell',
+    fn() => new ShoppingsController(
+      new CreateShopping(
+        new PdoProductsRepository($pdo),
+        new PdoShoppingsRepository($pdo)
+      )
+    )
+  );
+};
