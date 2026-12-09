@@ -6,6 +6,7 @@ use PDV\Api\Infrastructure\Products\PdoProductsRepository;
 use PDV\Api\Infrastructure\Shoppings\PdoShoppingsRepository;
 use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\Products\AddProductController;
+use PDV\Api\Presentation\Products\DeleteProductController;
 use PDV\Api\Presentation\Products\EditProductController;
 use PDV\Api\Presentation\Products\ProductsController;
 use PDV\Api\Presentation\Routing\Route;
@@ -36,6 +37,13 @@ return function (PDO $pdo) {
   Route::put(
     '/products',
     fn() => new EditProductController(
+      new PdoProductsRepository($pdo)
+    )
+  );
+
+  Route::delete(
+    '/products',
+    fn() => new DeleteProductController(
       new PdoProductsRepository($pdo)
     )
   );
