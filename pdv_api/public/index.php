@@ -7,6 +7,7 @@ use PDV\Api\Infrastructure\Shoppings\PdoShoppingsRepository;
 use PDV\Api\Application\Shoppings\CreateShopping;
 use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\Products\AddProductController;
+use PDV\Api\Presentation\Products\EditProductController;
 use PDV\Api\Presentation\Products\ProductsController;
 use PDV\Api\Presentation\Shoppings\ShoppingsController;
 use PDV\Api\Presentation\Routing\Route;
@@ -36,6 +37,13 @@ Route::get(
 Route::post(
   '/products',
   fn() => new AddProductController(
+    new PdoProductsRepository($pdo)
+  )
+);
+
+Route::put(
+  '/products',
+  fn() => new EditProductController(
     new PdoProductsRepository($pdo)
   )
 );
