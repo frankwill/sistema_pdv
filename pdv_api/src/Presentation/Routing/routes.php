@@ -10,6 +10,7 @@ use PDV\Api\Presentation\Products\DeleteProductController;
 use PDV\Api\Presentation\Products\EditProductController;
 use PDV\Api\Presentation\Products\ProductsController;
 use PDV\Api\Presentation\Routing\Route;
+use PDV\Api\Presentation\Shoppings\SalesController;
 use PDV\Api\Presentation\Shoppings\ShoppingsController;
 
 return function (PDO $pdo) {
@@ -55,6 +56,13 @@ return function (PDO $pdo) {
         new PdoProductsRepository($pdo),
         new PdoShoppingsRepository($pdo)
       )
+    )
+  );
+
+  Route::get(
+    '/sales',
+    fn() => new SalesController(
+      new PdoShoppingsRepository($pdo)
     )
   );
 };
