@@ -53,4 +53,9 @@ class Products implements JsonSerializable
   {
     $this->image = $imagePath;
   }
+
+  public function setId(int $id): void
+  {
+    $this->id = $id;
+  }
 }
