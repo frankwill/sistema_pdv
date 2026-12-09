@@ -2,6 +2,7 @@
 
 namespace PDV\Api\Infrastructure\Shoppings;
 
+use DateTimeInterface;
 use PDO;
 use PDV\Api\Domain\Shoppings\Shoppings;
 use PDV\Api\Domain\Shoppings\ShoppingsRepository;
@@ -69,5 +70,46 @@ class PdoShoppingsRepository implements ShoppingsRepository
 
       return false;
     }
+  }
+
+  public function sales(
+    ?DateTimeInterface $startDate = null,
+    ?DateTimeInterface $endDate = null
+  ): array {
+    $hasDateFilters = '';
+    $parameters = [];
+
+    if ($startDate) {
+      $hasDateFilters .= ' AND s.created_at >= :start_date';
+      $parameters[':start_date'] = $startDate->format('Y-m-d H:i:s');
+    }
+
+    if ($endDate) {
+      $hasDateFilters .= ' AND s.created_at <= :end_date';
+      $parameters[':end_date'] = $endDate->format('Y-m-d H:i:s');
+    }
+
+    $query = "  SELECT
+                    '#' || s.id AS \"codeSale\",
+                    s.created_at AS \"data\",
+                    (SELECT c.name
+                     FROM pdv.clients c
+                     WHERE c.id = s.client_id) AS \"client\",
+                    u.name AS \"seller\",
+                    s.total AS \"total\",
+                    pm.description AS \"paymentMethod\"
+                FROM pdv.shoppings s,
+                     pdv.users u,
+                     pdv.payment_methods pm
+                WHERE s.user_id = u.id
+                AND s.payment_method_id = pm.id
+                {$hasDateFilters}
+                ORDER BY s.id DESC
+    ";
+
+    $statement = $this->connection->prepare($query);
+    $statement->execute($parameters);
+
+    return $statement->fetchAll();
   }
 }
