@@ -141,6 +141,13 @@ class PdoProductsRepository implements ProductsRepository
     ]);
   }
 
+  public function delete(int $id): bool
+  {
+    $query = "DELETE FROM pdv.products WHERE id = :id";
+    $statement = $this->connection->prepare($query);
+    return $statement->execute([':id' => $id]);
+  }
+
   private function hydrateProduct(array $productData): Products
   {
     return new Products(
