@@ -8,4 +8,5 @@ interface ProductsRepository
   public function findById(int $productId): ?Products;
   public function add(Products $product): bool;
   public function edit(Products $product): bool;
+  public function delete(int $id): bool;
 }
