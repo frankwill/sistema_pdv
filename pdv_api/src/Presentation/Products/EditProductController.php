@@ -72,6 +72,6 @@ class EditProductController implements RequestHandlerInterface
       return Response::json('Ocorreu um erro ao tentar editar um produto', 400);
     }
 
-    return Response::json('Produto editado com sucesso', 201);
+    return Response::json('Produto editado com sucesso', 200);
   }
 }
