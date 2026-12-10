@@ -40,7 +40,7 @@ class CreateShopping
         throw new DomainException(sprintf('Produto %d não encontrado.', $productId));
       }
 
-      $unitPrice = $product->sellingPrice;
+      $unitPrice = $product->sellingPrice();
       $total += $unitPrice * $quantity;
       $products[] = new ShoppingProducts($productId, $quantity, $unitPrice);
     }

@@ -12,11 +12,11 @@ class Products implements JsonSerializable
     public string $barCode,
     public string $category,
     public string $measurementUnit,
-    public int $inventory,
+    private int $inventory,
     public int $minInventory,
-    public int $sellingPrice,
-    public int $costPrice,
-    public ?int $id = null,
+    private int $sellingPrice,
+    private int $costPrice,
+    private ?int $id = null,
     public ?string $description = null,
     public ?DateTimeInterface $validate = null,
     public ?DateTimeInterface $createdAt = null,
@@ -57,5 +57,25 @@ class Products implements JsonSerializable
   public function setId(int $id): void
   {
     $this->id = $id;
+  }
+
+  public function inventory()
+  {
+    return $this->inventory;
+  }
+
+  public function sellingPrice()
+  {
+    return $this->sellingPrice;
+  }
+
+  public function costPrice()
+  {
+    return $this->costPrice;
+  }
+
+  public function id()
+  {
+    return $this->id;
   }
 }

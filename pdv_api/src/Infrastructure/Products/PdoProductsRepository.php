@@ -97,11 +97,11 @@ class PdoProductsRepository implements ProductsRepository
       ':category' => $product->category,
       ':measurementUnit' => $product->measurementUnit,
       ':description' => $product->description,
-      ':inventory' => $product->inventory,
+      ':inventory' => $product->inventory(),
       ':minInventory' => $product->minInventory,
       ':validate' => $product->validate->format('Y-m-d'),
-      ':sellingPrice' => $product->sellingPrice,
-      ':costPrice' => $product->costPrice,
+      ':sellingPrice' => $product->sellingPrice(),
+      ':costPrice' => $product->costPrice(),
       ':image' => $product->image,
     ]);
   }
@@ -126,17 +126,17 @@ class PdoProductsRepository implements ProductsRepository
 
     $statement = $this->connection->prepare($query);
     return $statement->execute([
-      ':id' => $product->id,
+      ':id' => $product->id(),
       ':name' => $product->name,
       ':barcode' => $product->barCode,
       ':category' => $product->category,
       ':measurementUnit' => $product->measurementUnit,
       ':description' => $product->description,
-      ':inventory' => $product->inventory,
+      ':inventory' => $product->inventory(),
       ':minInventory' => $product->minInventory,
       ':validate' => $product->validate->format('Y-m-d'),
-      ':sellingPrice' => $product->sellingPrice,
-      ':costPrice' => $product->costPrice,
+      ':sellingPrice' => $product->sellingPrice(),
+      ':costPrice' => $product->costPrice(),
       ':image' => $product->image,
     ]);
   }
