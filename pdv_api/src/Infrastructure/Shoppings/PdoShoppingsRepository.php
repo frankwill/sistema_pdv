@@ -29,7 +29,7 @@ class PdoShoppingsRepository implements ShoppingsRepository
       $statement = $this->connection->prepare($queryInsertShoppings);
       $statement->execute([
         ':user_id' => $shoppings->userId,
-        ':total' => $shoppings->total,
+        ':total' => $shoppings->total(),
         ':payment_method_id' => $shoppings->paymentMethod
       ]);
 
@@ -51,12 +51,12 @@ class PdoShoppingsRepository implements ShoppingsRepository
 
       $statement = $this->connection->prepare($queryInsertShoppingProducts);
 
-      foreach ($shoppings->products as $product) {
+      foreach ($shoppings->products() as $product) {
         $statement->execute([
           ':shopping_id' => $shoppingId,
-          ':product_id' => $product->productId,
-          ':quantity' => $product->quantity,
-          ':unit_price' => $product->unitPrice
+          ':product_id' => $product->productId(),
+          ':quantity' => $product->quantity(),
+          ':unit_price' => $product->unitPrice()
         ]);
       }
 

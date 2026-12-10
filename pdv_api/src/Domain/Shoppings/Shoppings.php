@@ -10,11 +10,21 @@ class Shoppings
   /** @param ShoppingProducts[] $products */
   public function __construct(
     public int $userId,
-    public int $total,
+    private int $total,
     public int $paymentMethod,
-    public array $products,
+    private array $products,
     public ?int $id = null,
     public ?DateTimeInterface $createdAt = null,
     public ?int $clientId = null,
   ) {}
+
+  public function total()
+  {
+    return $this->total;
+  }
+
+  public function products()
+  {
+    return $this->products;
+  }
 }
