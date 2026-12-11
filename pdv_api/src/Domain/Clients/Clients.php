@@ -7,17 +7,17 @@ use DateTimeInterface;
 class Clients
 {
   public function __construct(
-    private string $name,
+    public string $name,
     private Cpf $cpf,
-    private string $cnpj,
-    private string $phone,
-    private string $email,
-    private string $city,
-    private string $state,
-    private string $zipCode,
-    private ?int $id = null,
-    private ?DateTimeInterface $createdAt = null,
-    private ?DateTimeInterface $modifiedAt = null
+    public string $cnpj,
+    public string $phone,
+    public string $email,
+    public string $city,
+    public string $state,
+    public string $zipCode,
+    public ?int $id = null,
+    public ?DateTimeInterface $createdAt = null,
+    public ?DateTimeInterface $modifiedAt = null
   ) {}
 
   public function cpf(): string
