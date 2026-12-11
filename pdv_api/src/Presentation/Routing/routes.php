@@ -1,9 +1,11 @@
 <?php
 
 use PDV\Api\Application\Shoppings\CreateShopping;
+use PDV\Api\Infrastructure\Clients\PdoClientsRepository;
 use PDV\Api\Infrastructure\Dashboard\PdoDashboardRepository;
 use PDV\Api\Infrastructure\Products\PdoProductsRepository;
 use PDV\Api\Infrastructure\Shoppings\PdoShoppingsRepository;
+use PDV\Api\Presentation\Clients\ClientsController;
 use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\Products\AddProductController;
 use PDV\Api\Presentation\Products\DeleteProductController;
@@ -63,6 +65,13 @@ return function (PDO $pdo) {
     '/sales',
     fn() => new SalesController(
       new PdoShoppingsRepository($pdo)
+    )
+  );
+
+  Route::get(
+    '/clients',
+    fn() => new ClientsController(
+      new PdoClientsRepository($pdo)
     )
   );
 };
