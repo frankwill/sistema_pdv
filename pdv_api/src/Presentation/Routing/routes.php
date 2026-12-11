@@ -5,6 +5,7 @@ use PDV\Api\Infrastructure\Clients\PdoClientsRepository;
 use PDV\Api\Infrastructure\Dashboard\PdoDashboardRepository;
 use PDV\Api\Infrastructure\Products\PdoProductsRepository;
 use PDV\Api\Infrastructure\Shoppings\PdoShoppingsRepository;
+use PDV\Api\Presentation\Clients\AddClientsController;
 use PDV\Api\Presentation\Clients\ClientsController;
 use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\Products\AddProductController;
@@ -71,6 +72,13 @@ return function (PDO $pdo) {
   Route::get(
     '/clients',
     fn() => new ClientsController(
+      new PdoClientsRepository($pdo)
+    )
+  );
+
+  Route::post(
+    '/clients',
+    fn() => new AddClientsController(
       new PdoClientsRepository($pdo)
     )
   );
