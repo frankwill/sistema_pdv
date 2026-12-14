@@ -3,6 +3,7 @@
 use PDV\Api\Application\Shoppings\CreateShopping;
 use PDV\Api\Infrastructure\Clients\PdoClientsRepository;
 use PDV\Api\Infrastructure\Dashboard\PdoDashboardRepository;
+use PDV\Api\Infrastructure\InventoryDashboard\PdoInventoryDashboard;
 use PDV\Api\Infrastructure\Products\PdoProductsRepository;
 use PDV\Api\Infrastructure\Shoppings\PdoShoppingsRepository;
 use PDV\Api\Presentation\Clients\AddClientsController;
@@ -10,6 +11,7 @@ use PDV\Api\Presentation\Clients\ClientsController;
 use PDV\Api\Presentation\Clients\DeleteClientsController;
 use PDV\Api\Presentation\Clients\EditClientsController;
 use PDV\Api\Presentation\Dashboard\DashboardController;
+use PDV\Api\Presentation\InventoryDashboard\InventoryDashboardController;
 use PDV\Api\Presentation\Products\AddProductController;
 use PDV\Api\Presentation\Products\DeleteProductController;
 use PDV\Api\Presentation\Products\EditProductController;
@@ -96,6 +98,13 @@ return function (PDO $pdo) {
     '/clients',
     fn () => new DeleteClientsController(
       new PdoClientsRepository($pdo)
+    )
+  );
+
+  Route::get(
+    '/inventoryDashboard',
+    fn () => new InventoryDashboardController(
+      new PdoInventoryDashboard($pdo)
     )
   );
 };
