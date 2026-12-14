@@ -1,10 +1,11 @@
 <?php
 
-namespace PDV\Api\Domain\InventoryDashboard;
+namespace PDV\Api\Domain\Inventory;
 
-interface InventoryDashboardRepository
+interface InventoryRepository
 {
   public function summary(): array;
   public function productsInInventory(): array;
   public function recentTransactions(): array;
+  public function addMovement(): bool;
 }
