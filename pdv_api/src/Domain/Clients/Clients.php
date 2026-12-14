@@ -15,7 +15,7 @@ class Clients
     public string $city,
     public string $state,
     public string $zipCode,
-    public ?int $id = null,
+    private ?int $id = null,
     public ?DateTimeInterface $createdAt = null,
     public ?DateTimeInterface $modifiedAt = null
   ) {}
@@ -23,5 +23,15 @@ class Clients
   public function cpf(): string
   {
     return $this->cpf->cpf();
+  }
+
+  public function id()
+  {
+    return $this->id;
+  }
+
+  public function setId(int $id): void
+  {
+    $this->id = $id;
   }
 }
