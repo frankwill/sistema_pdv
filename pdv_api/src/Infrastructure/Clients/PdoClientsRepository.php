@@ -91,4 +91,12 @@ class PdoClientsRepository implements ClientsRepository
       ':zipCode' => $clients->zipCode
     ]);
   }
+
+  public function delete(string $id): bool
+  {
+    $query = "DELETE FROM pdv.clients WHERE id = :id";
+    $statement = $this->connection->prepare($query);
+
+    return $statement->execute(['id' => $id]);
+  }
 }
