@@ -12,6 +12,8 @@ use PDV\Api\Presentation\Clients\DeleteClientsController;
 use PDV\Api\Presentation\Clients\EditClientsController;
 use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\InventoryDashboard\InventoryDashboardController;
+use PDV\Api\Presentation\InventoryDashboard\InventoryProductsController;
+use PDV\Api\Presentation\InventoryDashboard\InventoryRecentTransactionsController;
 use PDV\Api\Presentation\Products\AddProductController;
 use PDV\Api\Presentation\Products\DeleteProductController;
 use PDV\Api\Presentation\Products\EditProductController;
@@ -104,6 +106,20 @@ return function (PDO $pdo) {
   Route::get(
     '/inventoryDashboard',
     fn () => new InventoryDashboardController(
+      new PdoInventoryDashboard($pdo)
+    )
+  );
+
+  Route::get(
+    '/inventoryProducts',
+    fn () => new InventoryProductsController(
+      new PdoInventoryDashboard($pdo)
+    )
+  );
+
+  Route::get(
+    '/inventoryRecentTransactions',
+    fn () => new InventoryRecentTransactionsController(
       new PdoInventoryDashboard($pdo)
     )
   );
