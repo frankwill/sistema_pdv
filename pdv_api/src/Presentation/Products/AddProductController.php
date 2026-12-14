@@ -24,13 +24,13 @@ class AddProductController implements RequestHandlerInterface
     $name = filter_var($parameters['name'] ?? null);
     $barcode = filter_var($parameters['barcode'] ?? null);
     $category = filter_var($parameters['category'] ?? null);
-    $measurementUnit = filter_var($parameters['measurement_unit'] ?? null);
+    $measurementUnit = filter_var($parameters['measurementUnit'] ?? null);
     $description = filter_var($parameters['description'] ?? null);
     $inventory = filter_var($parameters['inventory' ?? null], FILTER_VALIDATE_INT);
-    $minInventory = filter_var($parameters['min_inventory' ?? null], FILTER_VALIDATE_INT);
+    $minInventory = filter_var($parameters['minInventory' ?? null], FILTER_VALIDATE_INT);
     $validate = filter_var($parameters['validate'] ?? null);
-    $sellingPrice = filter_var($parameters['selling_price' ?? null], FILTER_VALIDATE_INT);
-    $costPrice = filter_var($parameters['cost_price' ?? null], FILTER_VALIDATE_INT);
+    $sellingPrice = filter_var($parameters['sellingPrice' ?? null], FILTER_VALIDATE_INT);
+    $costPrice = filter_var($parameters['costPrice' ?? null], FILTER_VALIDATE_INT);
 
     if (
       !$name ||
