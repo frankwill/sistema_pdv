@@ -61,4 +61,34 @@ class PdoClientsRepository implements ClientsRepository
       ':zipCode' => $clients->zipCode
     ]);
   }
+
+  public function edit(Clients $clients): bool
+  {
+    $query = "  UPDATE pdv.clients
+                SET
+                      name = UPPER(:name)
+                  ,   cpf = :cpf
+                  ,   cnpj = :cnpj
+                  ,   email = :email
+                  ,   phone = :phone
+                  ,   city = UPPER(:city)
+                  ,   state = UPPER(:state)
+                  ,   zip_code = :zipCode
+                WHERE id = :id
+    ";
+
+    $statement = $this->connection->prepare($query);
+
+    return $statement->execute([
+      ':id' => $clients->id(),
+      ':name' => $clients->name,
+      ':cpf' => $clients->cpf(),
+      ':cnpj' => $clients->cnpj,
+      ':email' => $clients->email,
+      ':phone' => $clients->phone,
+      ':city' => $clients->city,
+      ':state' => $clients->state,
+      ':zipCode' => $clients->zipCode
+    ]);
+  }
 }
