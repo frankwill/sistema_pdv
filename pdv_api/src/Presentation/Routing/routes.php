@@ -7,6 +7,7 @@ use PDV\Api\Infrastructure\Products\PdoProductsRepository;
 use PDV\Api\Infrastructure\Shoppings\PdoShoppingsRepository;
 use PDV\Api\Presentation\Clients\AddClientsController;
 use PDV\Api\Presentation\Clients\ClientsController;
+use PDV\Api\Presentation\Clients\EditClientsController;
 use PDV\Api\Presentation\Dashboard\DashboardController;
 use PDV\Api\Presentation\Products\AddProductController;
 use PDV\Api\Presentation\Products\DeleteProductController;
@@ -79,6 +80,13 @@ return function (PDO $pdo) {
   Route::post(
     '/clients',
     fn() => new AddClientsController(
+      new PdoClientsRepository($pdo)
+    )
+  );
+
+  Route::put(
+    '/clients',
+    fn () => new EditClientsController(
       new PdoClientsRepository($pdo)
     )
   );
