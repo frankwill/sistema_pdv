@@ -21,7 +21,12 @@ class DeleteClientsController implements RequestHandlerInterface
     }
 
     $id = filter_var($parameters['id'], FILTER_VALIDATE_INT);
-    $this->clientsRepository->delete($id);
+
+    $result = $this->clientsRepository->delete($id);
+
+    if(!$result) {
+      return Response::json('Não foi possivel deletar este cliente no momento', 400);
+    }
 
     return Response::json('Cliente deletado com sucesso', 200);
   }
