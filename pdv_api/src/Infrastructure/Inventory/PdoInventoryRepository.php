@@ -2,6 +2,7 @@
 
 namespace PDV\Api\Infrastructure\Inventory;
 
+use PDV\Api\Domain\Inventory\Inventory;
 use PDV\Api\Domain\Inventory\InventoryRepository;
 
 class PdoInventoryRepository implements InventoryRepository
@@ -55,32 +56,30 @@ class PdoInventoryRepository implements InventoryRepository
     return $statement->fetchAll();
   }
 
-  public function addMovement(): bool
+  public function addMovement(Inventory $inventory): bool
   {
     $query = "  INSERT INTO pdv.inventory_movements (
                   product_id
                 ,	type
                 ,	quantity
+                ,	description
                 ,	user_id
                 ) VALUES (
                   :product_id
                 ,	:type
                 ,	:quantity
+                ,	:description
                 ,	:user_id
                 )
     ";
 
-    $productId = null;
-    $type = null;
-    $quantity = null;
-    $userId = null;
-
     $statement = $this->connection->prepare($query);
     return $statement->execute([
-      ':product_id' => $productId,
-      ':type' => $type,
-      ':quantity' => $quantity,
-      ':user_id' => $userId
+      ':product_id' => $inventory->productId,
+      ':type' => $inventory->type(),
+      ':quantity' => $inventory->quantity(),
+      ':description' => $inventory->description,
+      ':user_id' => $inventory->userId
     ]);
   }
 }
