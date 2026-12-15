@@ -7,5 +7,5 @@ interface InventoryRepository
   public function summary(): array;
   public function productsInInventory(): array;
   public function recentTransactions(): array;
-  public function addMovement(): bool;
+  public function addMovement(Inventory $inventory): bool;
 }
